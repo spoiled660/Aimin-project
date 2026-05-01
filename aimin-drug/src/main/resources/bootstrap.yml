@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: aimin-drug
+  cloud:
+    nacos:
+      discovery:
+        namespace: a4196c7f-25d2-4653-a9ad-a5c1f64417ca
+      server-addr: ${NACOS_SERVER_ADDR}
+  config:
+    import:
+      - classpath:ds.yml
+      - classpath:redis.yml
+
+  cache:
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=600s
+
+server:
+  port: 8083
+  servlet:
+    context-path: /aimin-drug
+aimin:
+  cache:
+    dynamic: true
+    allowNullValues: true
+    l1CacheMaxSize: 500
+    l1CacheExpire: 120
+    CacheTimeUnit: SECONDS
+
+
+
+

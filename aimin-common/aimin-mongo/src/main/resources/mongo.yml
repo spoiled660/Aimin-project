@@ -1,0 +1,8 @@
+spring:
+  data:
+    mongodb:
+      host: 192.168.77.138
+      port: 27017
+      username: chat2
+      password: chat2@123
+      database: aimin

@@ -1,0 +1,81 @@
+spring:
+  application:
+   name: aimin-mcp-client
+
+
+  ai:
+    tools:
+      observations:
+        include-content: true
+
+    chat:
+      observations:
+        log-completion: true
+        log-prompt: true
+        include-error-logging: true
+      client:
+       observations:
+         log-prompt: true
+
+    deepseek:
+      api-key: sk-62b90c4c16e64bbab4baa5749aa66597
+      chat:
+        options:
+          model: deepseek-chat
+
+    mcp:
+      client:
+        enabled: true
+        name: my-mcp-client
+        version: 1.0.0
+        request-timeout: 30s
+        type: SYNC
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8092
+        stdio:
+          root-change-notification: false
+          connections:
+            server1:
+              command: java
+              args:
+                - -Dspring.ai.mcp.server.stdio=true
+                - -Dspring.main.web-application-type=none
+                - -Dlogging.pattern.console=
+                - -jar
+                - D:\IdeaProjects\Aimin\aimin\aimin-mcp\aimin-mcp-server-stdio\target\aimin-mcp-server-stdio-0.0.1-SNAPSHOT.jar
+
+# Actuator 配置
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+
+    baggage:
+      correlation:
+        enabled: true
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+  # 健康检查和观测配置
+  endpoint:
+    health:
+      show-details: always
+
+  # 集成 Zipkin
+  zipkin:
+    tracing:
+      endpoint: http://192.168.77.138:9411/api/v2/spans
+
+server:
+  port: 8099
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+  include-application-name: false

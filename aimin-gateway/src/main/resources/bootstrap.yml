@@ -1,0 +1,32 @@
+spring:
+  application:
+   name: aimin-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: aimin-auth
+          uri: lb://aimin-auth
+          predicates:
+            - Path=/aimin-auth/**
+        - id: aimin-ai
+          uri: lb://aimin-ai
+          predicates:
+            - Path=/aimin-ai/**
+
+
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR}
+      discovery:
+        namespace: a4196c7f-25d2-4653-a9ad-a5c1f64417ca
+
+  config:
+    import:
+      - classpath:redis.yml
+
+server:
+  port: 8080
+  servlet:
+    context-path: /aimin-gateway
+
+

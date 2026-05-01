@@ -1,0 +1,3 @@
+com.example.aimin.ds.MybatisPlusConfiguration
+com.example.aimin.ds.translate.DictTranslateInterceptor
+com.example.aimin.ds.service.Impl.DictServiceImpl

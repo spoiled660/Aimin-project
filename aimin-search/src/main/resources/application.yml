@@ -1,0 +1,6 @@
+spring:
+  elasticsearch:
+    uris: http://192.168.77.138:9200
+
+server:
+  port: 8086

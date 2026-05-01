@@ -1,0 +1,24 @@
+spring:
+  application:
+   name: aimin-auth
+  cloud:
+    nacos:
+      discovery:
+        namespace: a4196c7f-25d2-4653-a9ad-a5c1f64417ca
+      server-addr: ${NACOS_SERVER_ADDR}
+  config:
+    import:
+      - classpath:ds.yml
+      - classpath:redis.yml
+
+server:
+  port: 8081
+  servlet:
+    context-path: /aimin-auth
+
+wx:
+  appid: wx4f159a61884cc8d3
+  secret: 4604e5847a86660e49bc0140de52ea23
+
+
+

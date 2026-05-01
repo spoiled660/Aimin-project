@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: aimin-mcp-server-stdio
+  main:
+    web-application-type: servlet
+    banner-mode: off
+
+  ai:
+    mcp:
+      server:
+        name: aimin-mcp-server-stdio
+        version: 1.0.0
+        type: SYNC

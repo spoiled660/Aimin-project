@@ -1,0 +1,83 @@
+spring:
+  application:
+   name: aimin-ai
+  ai:
+    mcp:
+      client:
+        enabled: true
+        name: my-mcp-client
+        version: 1.0.0
+        request-timeout: 30s
+        type: SYNC
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8092
+        stdio:
+          root-change-notification: false
+          connections:
+            server1:
+              command: java
+              args:
+                - -Dspring.ai.mcp.server.stdio=true
+                - -Dspring.main.web-application-type=none
+                - -Dlogging.pattern.console=
+                - -jar
+                - D:\IdeaProjects\Aimin\aimin\aimin-mcp\aimin-mcp-server-stdio\target\aimin-mcp-server-stdio-0.0.1-SNAPSHOT.jar
+
+    model:
+      embedding: ollama
+
+    deepseek:
+      api-key: sk-62b90c4c16e64bbab4baa5749aa66597
+      chat:
+        options:
+          model: deepseek-chat
+
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: quentinz/bge-small-zh-v1.5:latest
+    #      chat:
+#        options:
+#          model: my-deepseek-model
+    vectorstore:
+      observations:
+        log-query-response: true
+
+      milvus:
+        client:
+          host: "192.168.77.138"
+          port: 19530
+          username: "root"
+          password: "milvus"
+        databaseName: "default"
+        collectionName: "vector_store"
+        embeddingDimension: 512
+        indexType: IVF_FLAT
+        metricType: COSINE
+        initialize-schema: true
+
+  config:
+    import:
+      - classpath:mongo.yml
+
+  cloud:
+   nacos:
+     discovery:
+       namespace: a4196c7f-25d2-4653-a9ad-a5c1f64417ca
+     server-addr: ${NACOS_SERVER_ADDR}
+
+server:
+  port: 8082
+  servlet:
+    context-path: /aimin-ai
+
+oss:
+  endpoint: https://oss-cn-wuhan-lr.aliyuncs.com
+  accessKeyId: ${ALIBABA_CLOUD_ACCESS_KEY_ID}
+  secretAccessKey: ${ALIBABA_CLOUD_ACCESS_KEY_SECRET}
+  bucketName: inquiry-xcx
+  bucketDomain: https://inquiry-xcx.oss-cn-wuhan-lr.aliyuncs.com/
+
